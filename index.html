@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QOTIA · L'IA pour les artisans</title>
+    <!-- Google Fonts: Roboto (già include Regular e Bold) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (gratuito) per icone social/minimal -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.5;
+            color: #1e1e1e;
+            background-color: #ffffff;
+        }
+
+        /* Colori principali */
+        :root {
+            --blu-qotia: #2E4D7A;
+            --giallo-qotia: #FBC235;
+            --grigio-scuro: #2c3e50;   /* grigio scuro per sottotitoli */
+            --grigio-chiaro: #f4f6f9;
+        }
+
+        /* Layout contenuto */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER minimalista */
+        .header {
+            padding: 24px 0;
+            text-align: center;   /* centra il logo per minimalismo */
+        }
+
+        .logo-placeholder {
+            display: inline-block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--blu-qotia);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-placeholder span {
+            color: #1a2b3c;
+        }
+
+        /* ISTRUZIONE: sostituisci il div con la tua img */
+        .logo-image {
+            max-height: 50px;
+            width: auto;
+            display: inline-block;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 40px 0 60px 0;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1 1 45%;
+        }
+
+        .hero-visual {
+            flex: 1 1 45%;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            font-size: 2.6rem;
+            line-height: 1.2;
+            color: var(--blu-qotia);
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 400;
+            font-size: 1.4rem;
+            color: var(--grigio-scuro);
+            margin-bottom: 30px;
+        }
+
+        /* mockup Hero (immagine fittizia) */
+        .mockup-phone {
+            background: linear-gradient(145deg, #f0f3f7, #d9e0e9);
+            border-radius: 36px;
+            padding: 12px 6px;
+            box-shadow: 0 25px 40px -10px rgba(0,20,40,0.25);
+            display: inline-block;
+            max-width: 280px;
+            width: 100%;
+            border: 1px solid rgba(46, 77, 122, 0.2);
+        }
+
+        .mockup-screen {
+            background-color: #fff;
+            border-radius: 30px;
+            padding: 20px 12px;
+            min-height: 320px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" opacity="0.07"><path fill="%232E4D7A" d="M40 40h120v120H40z"/><circle fill="%23FBC235" cx="140" cy="80" r="14"/></svg>'), 
+            linear-gradient(145deg, #fafafa, #eceff4);
+            background-blend-mode: overlay;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mockup-status-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        .mockup-mic-active {
+            background-color: var(--giallo-qotia);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            box-shadow: 0 4px 10px rgba(251,194,53,0.5);
+        }
+
+        .mockup-mic-active i {
+            font-size: 26px;
+            color: #1e1e1e;
+        }
+
+        .mockup-card {
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            font-size: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.03);
+            border: 1px solid #eee;
+            margin-bottom: 8px;
+        }
+
+        .mockup-card span {
+            font-weight: 700;
+            color: var(--blu-qotia);
+        }
+
+        .blur-bg {
+            filter: blur(2px);
+            opacity: 0.4;
+            transform: scale(0.9);
+        }
+
+        /* Bottone CTA primario */
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--giallo-qotia);
+            color: #1e1e1e;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 16px 32px;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 16px -8px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: #e0a823;
+        }
+
+        .btn-secondary {
+            background-color: var(--giallo-qotia);
+            color: #1e1e1e;
+            font-weight: 700;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 100%;
+            max-width: 280px;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0a823;
+        }
+
+        /* sezione tre icone (soluzione) */
+        .section-solution {
+            padding: 70px 0;
+            background-color: white;
+        }
+
+        .solution-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .solution-item {
+            flex: 1 1 220px;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .solution-item i {
+            font-size: 3.2rem;
+            color: var(--blu-qotia);
+            margin-bottom: 20px;
+        }
+
+        .solution-item p {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #2d3e5f;
+        }
+
+        /* gancio emotivo (blu) */
+        .emotive-hook {
+            background-color: var(--blu-qotia);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hook-text {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: white;
+            max-width: 900px;
+            margin: 0 auto 20px;
+            line-height: 1.3;
+        }
+
+        .hook-sub {
+            font-size: 1.4rem;
+            color: var(--giallo-qotia);
+            font-weight: 400;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* modulo iscrizione */
+        .signup-section {
+            padding: 70px 0;
+            background-color: var(--grigio-chiaro);
+            text-align: center;
+        }
+
+        .signup-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--blu-qotia);
+            margin-bottom: 16px;
+        }
+
+        .signup-copy {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+
+        .signup-form {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .signup-form input[type="email"] {
+            flex: 2 1 260px;
+            padding: 18px 24px;
+            border: 1px solid #ccc;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .signup-form input[type="email"]:focus {
+            border-color: var(--blu-qotia);
+        }
+
+        .signup-form button {
+            flex: 0 1 auto;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1a2634;
+            color: #b0c4de;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #b0c4de;
+            text-decoration: none;
+            margin-right: 24px;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icons a {
+            color: #b0c4de;
+            font-size: 1.4rem;
+            margin-left: 16px;
+            transition: color 0.2s;
+        }
+
+        .social-icons a:hover {
+            color: var(--giallo-qotia);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #6f7d91;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            h1 { font-size: 2rem; }
+            .subtitle { font-size: 1.2rem; }
+            .hero-grid { flex-direction: column; }
+            .hook-text { font-size: 1.8rem; }
+        }
+
+        /* linee guida caricamento logo */
+        .logo-note {
+            background-color: #f9f3e0;
+            border-left: 4px solid var(--giallo-qotia);
+            padding: 10px 20px;
+            margin: 10px 0;
+            font-size: 0.9rem;
+            border-radius: 0 30px 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER (minimalista) -->
+    <header class="header">
+        <div class="container">
+            <!-- ISTRUZIONE LOGO: 
+                 Sostituisci il tag <div class="logo-placeholder"> con il tuo tag <img>.
+                 Esempio: 
+                 <img class="logo-image" src="percorso/logo-qotia.png" alt="QOTIA"> 
+                 Puoi anche mantenere il placeholder finché non hai il file.
+            -->
+            <div class="logo-placeholder" id="logoQotia">
+                <!-- Inizio placeholder: mostra QOTIA testuale. Sostituisci con img -->
+                QOTIA <span style="font-weight: 400; color:var(--blu-qotia);">•</span>
+                <!-- Fine placeholder -->
+            </div>
+            <!-- NASCONDI il placeholder sopra e USA questa riga quando hai l'immagine
+            <img class="logo-image" src="logo-qotia.png" alt="QOTIA"> 
+            -->
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <h1>Fini les soirées paperasse.<br> L'IA arrive sur votre chantier.</h1>
+                    <p class="subtitle">Gagnez du temps, simplifiez vos tâches. Rejoignez la nouvelle génération d’artisans connectés.</p>
+                    <a href="#" class="btn-primary">REJOINDRE LA LISTE D'ATTENTE</a>
+                </div>
+                <div class="hero-visual">
+                    <!-- mockup smartphone con microfono attivo e sfondo sfocato (stile visual) -->
+                    <div class="mockup-phone">
+                        <div class="mockup-screen">
+                            <div class="mockup-status-bar">
+                                <span>9:41</span>
+                                <span>📶 5G</span>
+                            </div>
+                            <!-- icona microfono attiva (gialla) -->
+                            <div class="mockup-mic-active">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <!-- due righe per simulare devi/attività, effetto sfocato di sfondo -->
+                            <div class="mockup-card"><span>Devis rénovation</span> – 2 340 €</div>
+                            <div class="mockup-card blur-bg"><span>Fournisseur</span> SACO BTP</div>
+                            <div class="mockup-card blur-bg"><span>Métré</span> salle de bain</div>
+                            <div style="font-size:9px; margin-top:10px; color: #aaa;">interface Qotia</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 8px; font-size: 0.85rem; color: #777;">Aperçu de l’app Qotia – saisie vocale</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LA SOLUZIONE (3 icone minimaliste) -->
+        <section class="section-solution">
+            <div class="container solution-grid">
+                <div class="solution-item">
+                    <i class="fas fa-microphone-alt"></i>
+                    <p><strong>Votre voix commande, Qotia écrit.</strong> Dictez vos travaux, l'Intelligence Artificielle génère vos devis complets en quelques secondes.</p>
+                </div>
+                <div class="solution-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <p><strong>Votre bureau tient dans la poche.</strong> Accessible partout, tout le temps. Une application web conçue pour le terrain, pas pour le bureau.</p>
+                </div>
+                <div class="solution-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <p><strong>Prêt pour 2026.</strong> Devis et facturation électronique conformes aux nouvelles normes. Soyez tranquille, on gère pour vous.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GANCIO EMOTIVO (sfondo blu) -->
+        <section class="emotive-hook">
+            <div class="container">
+                <p class="hook-text">« Vous n'êtes pas devenu artisan pour passer votre vie derrière un ordinateur. »</p>
+                <p class="hook-sub">Qotia est l'outil ultime pour les pros du BTP qui veulent se concentrer sur leur métier, pas sur l'administratif.</p>
+            </div>
+        </section>
+
+        <!-- MODULO DI CATTURA CONTATTI -->
+        <section class="signup-section">
+            <div class="container">
+                <h2 class="signup-title">Ne manquez pas le lancement.</h2>
+                <p class="signup-copy">Soyez parmi les premiers à tester Qotia et bénéficiez d'une offre exclusive de lancement réservée aux inscrits.</p>
+                <form class="signup-form" action="#" method="post">
+                    <input type="email" name="email" placeholder="Votre Email Professionnel" required>
+                    <button type="submit" class="btn-secondary">JE M'INSCRIS</button>
+                </form>
+                <!-- piccola nota rassicurazione privacy (implicita) -->
+                <p style="margin-top: 16px; font-size: 0.85rem; color: #666;">🔐 Aucun spam, désinscription en 1 clic.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER con link legali e social -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#">Mentions Légales</a>
+                    <a href="#">Politique de Confidentialité</a>
+                </div>
+                <div class="social-icons">
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 JETECH SAS. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Nota visibile solo a te (sviluppatore) per ricordare il logo -->
+    <div class="logo-note container" style="margin-top: 20px; margin-bottom: 10px;">
+        ⚙️ <strong>Istruzioni logo:</strong> apri il file HTML, cerca il commento "ISTRUZIONE LOGO" nell'header. Sostituisci il tag div con classe "logo-placeholder" con il tag <code>&lt;img&gt;</code> del tuo logo QOTIA. Mantieni la classe "logo-image" per avere l'altezza corretta.
+    </div>
+    <!-- La nota scompare se vuoi, è solo promemoria. Puoi cancellare tutto il div quando hai finito. -->
+
+</body>
+</html>
